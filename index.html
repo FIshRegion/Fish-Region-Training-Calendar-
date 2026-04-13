@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aflac MD/DC-M Training Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-light: #dbeafe;
+    --blue-dark: #1e3a8a;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --teal-dark: #064e3b;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --purple-dark: #3b0764;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --amber-dark: #78350f;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --light: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 3rem;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 14px; }
+
+  .aflac-badge {
+    background: #1a56db;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .leg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 0; }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .cal-month {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-group { display: flex; gap: 8px; }
+
+  .nav-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .nav-btn:hover { background: var(--bg); border-color: #cbd5e1; }
+
+  .today-btn {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .today-btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+  .dow-header {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .dow-header div {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--light);
+    text-align: center;
+    padding: 6px 0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 3px;
+  }
+
+  .day {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px;
+    min-height: 90px;
+    transition: border-color 0.15s;
+  }
+
+  .day:hover { border-color: #cbd5e1; }
+  .day.other-month { background: #f1f5f9; opacity: 0.55; }
+  .day.today { border: 2px solid var(--blue); }
+  .day.holiday { background: #fafafa; }
+
+  .day-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--light);
+    margin-bottom: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .day.today .day-num {
+    color: var(--blue);
+  }
+
+  .ev-holiday {
+    font-size: 9px;
+    color: var(--light);
+    font-style: italic;
+    margin-bottom: 2px;
+  }
+
+  .event {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    text-decoration: none;
+    line-height: 1.35;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: filter 0.12s, transform 0.12s;
+  }
+
+  .event:hover { filter: brightness(0.93); transform: translateY(-1px); }
+
+  .ev-blue    { background: var(--blue-light);   color: var(--blue-dark); }
+  .ev-teal    { background: var(--teal-light);   color: var(--teal-dark); }
+  .ev-purple  { background: var(--purple-light); color: var(--purple-dark); }
+  .ev-amber   { background: var(--amber-light);  color: var(--amber-dark); }
+
+  .range-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--light);
+    margin-top: 1.25rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem; }
+    main { padding: 1rem 0.75rem 0; }
+    .day { min-height: 68px; padding: 4px; }
+    .event { font-size: 9px; padding: 2px 4px; }
+    .cal-month { font-size: 18px; }
+    .legend { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="aflac-badge">Aflac</div>
+    <div>
+      <div class="header-title">MD/DC-M Training Calendar</div>
+      <div class="header-sub">Market CV602 &mdash; April&ndash;September 2026</div>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--blue);"></div> Fish Region MMM &mdash; Mon 8&ndash;9am</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--teal);"></div> Fish Region TMM &mdash; Every other Thu 8&ndash;8:30am</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--purple);"></div> Virtual Call Blitz &mdash; Wed 10am&ndash;Noon</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--amber);"></div> Market Training &mdash; Fri (Aron Teran)</div>
+  </div>
+</header>
+
+<main>
+  <div class="cal-nav">
+    <div class="cal-month" id="cal-month"></div>
+    <div class="nav-group">
+      <button class="nav-btn" onclick="prevMonth()">&#8592; Prev</button>
+      <button class="nav-btn today-btn" onclick="goToday()">Today</button>
+      <button class="nav-btn" onclick="nextMonth()">Next &#8594;</button>
+    </div>
+  </div>
+
+  <div class="dow-header">
+    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="range-note">Calendar runs April 13 &ndash; September 1, 2026 &mdash; all times Eastern</div>
+</main>
+
+<script>
+const LINKS = {
+  mmm:      'https://zoom.us/j/97116540513',
+  tmm:      'https://zoom.us/j/99373369264?pwd=83EsI4drTsfQRblMa1btjUaaaUAOkoz.1',
+  blitz:    'https://urldefense.com/v3/__https://teams.microsoft.com/meet/22105945202064?p=9EPRHV9JbpYZIrPN8e__;!!LmpY4LaZ!s0SPnRSoHk5pneLKHU-3rAjBjdAywxd9U2XEqnQmOaJ72TteeT3RsoCAWjR4-OhpQreB1SLrnZpNPJuKgebvhbSx8A$',
+  training: 'https://urldefense.com/v3/__https://teams.microsoft.com/meet/25995464589711?p=Vpkr8Bvor2r8M4OwCP__;!!LmpY4LaZ!s0SPnRSoHk5pneLKHU-3rAjBjdAywxd9U2XEqnQmOaJ72TteeT3RsoCAWjR4-OhpQreB1SLrnZpNPJuKgebwh_dWnQ$'
+};
+
+const START   = new Date(2026, 3, 13);
+const END     = new Date(2026, 8, 1);
+const HOLIDAYS = { '2026-5-25': 'Memorial Day', '2026-9-7': 'Labor Day' };
+const TMM_START = new Date(2026, 3, 2);
+
+let cy = 2026, cm = 3;
+
+function hkey(d) { return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function inRange(d) { return d >= START && d <= END; }
+
+function isTMM(d) {
+  if (d.getDay() !== 4) return false;
+  const diff = Math.round((d - TMM_START) / 86400000);
+  return diff >= 0 && diff % 14 === 0;
+}
+
+function render(year, month) {
+  document.getElementById('cal-month').textContent =
+    new Date(year, month, 1).toLocaleString('default', {month:'long', year:'numeric'});
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const first = new Date(year, month, 1);
+  const last  = new Date(year, month+1, 0);
+  const pad   = first.getDay();
+
+  for (let i = 0; i < pad; i++)
+    grid.appendChild(cell(new Date(year, month, 1-(pad-i)), true));
+  for (let d = 1; d <= last.getDate(); d++)
+    grid.appendChild(cell(new Date(year, month, d), false));
+  const rem = 7 - ((pad + last.getDate()) % 7);
+  if (rem < 7) for (let i = 1; i <= rem; i++)
+    grid.appendChild(cell(new Date(year, month+1, i), true));
+}
+
+function cell(date, other) {
+  const el = document.createElement('div');
+  el.className = 'day' + (other ? ' other-month' : '');
+
+  const today = new Date(2026, 3, 13);
+  if (!other && date.toDateString() === today.toDateString()) el.classList.add('today');
+
+  const dn = document.createElement('div');
+  dn.className = 'day-num';
+  dn.textContent = date.getDate();
+  el.appendChild(dn);
+
+  if (other) return el;
+
+  const hk = hkey(date);
+  if (HOLIDAYS[hk]) {
+    el.classList.add('holiday');
+    const h = document.createElement('div');
+    h.className = 'ev-holiday';
+    h.textContent = HOLIDAYS[hk];
+    el.appendChild(h);
+  }
+
+  if (!inRange(date)) return el;
+
+  const dow = date.getDay();
+  const isHol = !!HOLIDAYS[hk];
+
+  if (dow === 1 && !isHol) el.appendChild(ev('Fish Region MMM', '8–9am', LINKS.mmm, 'ev-blue'));
+  if (dow === 3)            el.appendChild(ev('Virtual Call Blitz', '10am–Noon', LINKS.blitz, 'ev-purple'));
+  if (dow === 4 && isTMM(date)) el.appendChild(ev('Fish Region TMM', '8–8:30am', LINKS.tmm, 'ev-teal'));
+  if (dow === 5)            el.appendChild(ev('Market Training', '', LINKS.training, 'ev-amber'));
+
+  return el;
+}
+
+function ev(title, time, url, cls) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.className = 'event ' + cls;
+  a.title = title + (time ? ' · ' + time : '');
+  a.textContent = (time ? time + ' ' : '') + title;
+  return a;
+}
+
+function prevMonth() { cm--; if (cm < 0) { cm = 11; cy--; } render(cy, cm); }
+function nextMonth() { cm++; if (cm > 11) { cm = 0; cy++; } render(cy, cm); }
+function goToday()   { cy = 2026; cm = 3; render(cy, cm); }
+
+render(cy, cm);
+</script>
+</body>
+</html>
